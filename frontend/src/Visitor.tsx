@@ -664,22 +664,20 @@ export default function Visitor(){
 
     body=(
       <div
-        className={`welcome-screen ${language?'language-phase':''}`}
-        onClick={()=>!language&&go('language')}
-      >
+  className={`welcome-screen ${language?'language-phase':''}`}
+>
 
         {!language?(
           <>
 
-            <BackgroundVideo
-              key={welcomeVideo}
-              className="welcome-video"
-              src={welcomeVideo}
-              type={videoType(welcomeVideo)}
-              poster=""
-              playLabel={t('Play video','تشغيل الفيديو')}
-              onEnded={()=>go('language')}
-            />
+           <BackgroundVideo
+  key={welcomeVideo}
+  className="welcome-video"
+  src={welcomeVideo}
+  type={videoType(welcomeVideo)}
+  poster=""
+  playLabel={t('Play video','تشغيل الفيديو')}
+/>
 
             <div className="welcome-overlay"/>
 
@@ -697,7 +695,13 @@ export default function Visitor(){
                 <span>Discover Your Care</span>
               </h1>
 
-            <p>Tap anywhere to continue</p>
+            <button
+  type="button"
+  className="welcome-continue"
+  onClick={()=>go('language')}
+>
+  Tap Here
+</button>
 {/* Floating WhatsApp button */}
 {/* Floating dock: kiosk + WhatsApp */}
 <div className="welcome-dock">
@@ -733,12 +737,16 @@ export default function Visitor(){
     }}
   >
     <span className="dock-icon">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.5A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2 .8 2.8.9 3.8.7.6-.1 1.8-.8 2-1.5.2-.7.2-1.3.1-1.5-.1-.2-.3-.3-.6-.5Z"
-        />
-      </svg>
+      <svg
+  viewBox="0 0 24 24"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <path
+    fill="currentColor"
+    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.27-1.38c1.45.79 3.08 1.2 4.77 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.78 14.11c-.24.67-1.39 1.28-1.94 1.36-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.93.29.14.48.22.55.34.07.12.07.7-.17 1.37Z"
+  />
+</svg>
     </span>
     <span className="dock-label">WHATSAPP</span>
   </button>
@@ -769,12 +777,16 @@ export default function Visitor(){
 
       <div className="whatsapp-qr-heading">
         <span className="whatsapp-modal-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.5A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2 .8 2.8.9 3.8.7.6-.1 1.8-.8 2-1.5.2-.7.2-1.3.1-1.5-.1-.2-.3-.3-.6-.5Z"
-            />
-          </svg>
+         <svg
+  viewBox="0 0 24 24"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <path
+    fill="currentColor"
+    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.27-1.38c1.45.79 3.08 1.2 4.77 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.78 14.11c-.24.67-1.39 1.28-1.94 1.36-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.93.29.14.48.22.55.34.07.12.07.7-.17 1.37Z"
+  />
+</svg>
         </span>
         <div>
           <h2>{t('Connect with us','تواصل معنا')}</h2>
@@ -1655,7 +1667,16 @@ export default function Visitor(){
 
         {!['welcome','language'].includes(screen)&&(
           <footer ref={footerRef} className="footer">
-
+               <button
+  type="button"
+  className="footer-back-button"
+  onClick={() => {
+    setMenuOpen(false);
+    back();
+  }}
+>
+  {t('← Back', 'عودة →')}
+</button>
             <button
               ref={menuButtonRef}
               type="button"
@@ -1664,6 +1685,7 @@ export default function Visitor(){
               aria-controls="footer-menu"
               onClick={()=>setMenuOpen(o=>!o)}
             >
+             
               <span className="footer-menu-icon" aria-hidden="true">
                 <span/><span/><span/>
               </span>
@@ -1676,9 +1698,12 @@ export default function Visitor(){
               aria-label={t('Main navigation','التنقل الرئيسي')}
             >
 
-              <button onClick={()=>{setMenuOpen(false);back();}}>
-                {t('← Back','عودة →')}
-              </button>
+             <button
+  className="footer-nav-back"
+  onClick={()=>{setMenuOpen(false);back();}}
+>
+  {t('← Back','عودة →')}
+</button>
 
               {[
                 {label:t('Home','الرئيسية'),screen:'home'},
@@ -1698,13 +1723,14 @@ export default function Visitor(){
                 >
                   {menu.label}
                 </button>
+                
               ))}
 
             </nav>
 
           </footer>
         )}
-
+        
       </div>
 
     </div>

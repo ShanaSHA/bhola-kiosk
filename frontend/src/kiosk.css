@@ -3610,4 +3610,76 @@ html[dir="rtl"] .visitor-app .banner-photo {
         transform: none !important;
     }
 }
+/* Mobile Back button hidden on desktop */
+.visitor-app .footer-back-button {
+    display: none !important;
+}
 
+/* Mobile only */
+@container (max-width: 610px) {
+
+    /* Show Back beside Menu */
+    .visitor-app .footer-back-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        margin-inline-end: 0;
+        border: 1px solid #8a1538;
+        border-radius: 28px;
+        background: #8a1538;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* Hide the duplicate Back inside mobile menu */
+    .visitor-app .footer-nav-back {
+        display: none !important;
+    }
+}
+.visitor-app .welcome-continue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 12px 28px;
+    margin-top: 8px;
+    border-radius: 30px;
+    transition: background 0.2s ease;
+}
+
+.visitor-app .welcome-continue:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+/* WhatsApp and kiosk dock icon sizing */
+.visitor-app .welcome-dock .dock-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.visitor-app .welcome-dock .dock-icon svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+/* WhatsApp icon in popup heading */
+.visitor-app .whatsapp-modal-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
