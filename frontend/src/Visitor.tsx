@@ -677,6 +677,7 @@ export default function Visitor(){
   type={videoType(welcomeVideo)}
   poster=""
   playLabel={t('Play video','تشغيل الفيديو')}
+  loop
 />
 
             <div className="welcome-overlay"/>
