@@ -1,3 +1,4 @@
+
 import {useCallback,useEffect,useRef,useState} from 'react';
 
 type Props={
@@ -10,12 +11,6 @@ type Props={
   onEnded?:()=>void;
 };
 
-// Background video that also works on iOS Safari.
-// React only sets `muted` as a DOM property, never as an HTML attribute, and
-// iOS decides whether a video may autoplay from the attribute. So the
-// attributes are set explicitly and play() is called by hand. If the browser
-// still blocks autoplay (e.g. iPhone Low Power Mode), a play button appears
-// and the next tap on the page also starts playback.
 export default function BackgroundVideo({
   src,
   type,
@@ -25,6 +20,7 @@ export default function BackgroundVideo({
   loop=false,
   onEnded
 }:Props){
+
   const ref=useRef<HTMLVideoElement>(null);
   const [blocked,setBlocked]=useState(false);
   const [failed,setFailed]=useState(false);
@@ -35,38 +31,67 @@ export default function BackgroundVideo({
 
     v.muted=true;
     v.defaultMuted=true;
+
     v.setAttribute('muted','');
     v.setAttribute('playsinline','');
     v.setAttribute('webkit-playsinline','');
 
     const p=v.play();
+
     if(p&&typeof p.then==='function'){
-      p.then(()=>setBlocked(false)).catch((e:unknown)=>{
-        if((e as {name?:string})?.name!=='AbortError')setBlocked(true);
+      p.then(()=>{
+        setBlocked(false);
+      }).catch((e:unknown)=>{
+        if((e as {name?:string})?.name!=='AbortError'){
+          setBlocked(true);
+        }
       });
     }
   },[]);
 
+  // Start video when component mounts or source changes
   useEffect(()=>{
-    tryPlay();
-  },[src,tryPlay]);
+    const v=ref.current;
+    if(!v)return;
 
-  // Resume if iOS paused the video while the tab was in the background
+    v.loop=loop;
+    v.currentTime=0;
+
+    tryPlay();
+
+    return()=>{
+      v.pause();
+    };
+  },[src,loop,tryPlay]);
+
+  // Resume when returning to the browser tab
   useEffect(()=>{
     const onVisible=()=>{
       const v=ref.current;
-      if(!document.hidden&&v&&v.paused&&!v.ended)tryPlay();
+
+      if(!document.hidden&&v&&v.paused){
+        tryPlay();
+      }
     };
+
     document.addEventListener('visibilitychange',onVisible);
-    return()=>document.removeEventListener('visibilitychange',onVisible);
+
+    return()=>{
+      document.removeEventListener('visibilitychange',onVisible);
+    };
   },[tryPlay]);
 
-  // If autoplay was blocked, the next tap anywhere starts the video
+  // Retry autoplay after user interaction
   useEffect(()=>{
     if(!blocked)return;
-    const retry=()=>tryPlay();
+
+    const retry=()=>{
+      tryPlay();
+    };
+
     window.addEventListener('touchend',retry,{once:true});
     window.addEventListener('click',retry,{once:true});
+
     return()=>{
       window.removeEventListener('touchend',retry);
       window.removeEventListener('click',retry);
@@ -85,9 +110,10 @@ export default function BackgroundVideo({
         preload="auto"
         poster={poster}
         onPlaying={()=>setBlocked(false)}
+        onError={()=>setFailed(true)}
         onEnded={onEnded}
       >
-        <source src={src} type={type} onError={()=>setFailed(true)}/>
+        <source src={src} type={type}/>
       </video>
 
       {blocked&&!failed&&(
