@@ -475,7 +475,8 @@ export default function Visitor(){
     if(
       key==='instagram'||
       key==='facebook'||
-      key==='tiktok'
+      key==='tiktok'||
+      key==='snapchat'
     ){
       return `https://${v.replace(/^\/\//,'').replace(/^www\./,'')}`;
     }
@@ -490,6 +491,7 @@ export default function Visitor(){
       instagram:['Instagram','إنستغرام'],
       facebook:['Facebook','فيسبوك'],
       tiktok:['TikTok','تيك توك'],
+      snapchat:['Snapchat','سناب شات'],
       email:['Email','البريد الإلكتروني']
     };
 
@@ -557,6 +559,14 @@ export default function Visitor(){
               />
             </svg>
           )}
+          {name==='snapchat'&&(
+           <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M12 2.5c-2.8 0-4.6 2-4.6 5v2.1c0 .5-.2.8-.7 1.1l-1.2.7c-.5.3-.5.8 0 1.1l1.3.6c.3.2.5.5.5.9-.1 1.4-1.1 2.7-2.8 3.2-.5.2-.5.8 0 1 .8.3 1.7.4 2.5.3.5-.1.9.1 1.2.5.8 1 2.1 1.5 3.8 1.5s3-.5 3.8-1.5c.3-.4.7-.6 1.2-.5.8.1 1.7 0 2.5-.3.5-.2.5-.8 0-1-1.7-.5-2.7-1.8-2.8-3.2 0-.4.2-.7.5-.9l1.3-.6c.5-.3.5-.8 0-1.1l-1.2-.7c-.5-.3-.7-.6-.7-1.1V7.5c0-3-1.8-5-4.6-5z"
+    />
+  </svg>
+)}
 
           {name==='email'&&(
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1430,6 +1440,10 @@ export default function Visitor(){
       {
         key:'tiktok',
         value:data.contact.tiktok
+      },
+      {
+        key:'snapchat',
+        value:data.contact.snapchat
       },
       {
         key:'email',

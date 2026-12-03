@@ -73,7 +73,7 @@ const label=(s:string,lang:Lang='en')=>{
 
 
 
-  overview:{en:'Overview',ar:'نبذة عامة'},title:{en:'Title',ar:'العنوان'},subtitle:{en:'Subtitle',ar:'العنوان الفرعي'},video_url:{en:'Welcome video',ar:'فيديو الترحيب'},language_video_url:{en:'Language selection video',ar:'فيديو اختيار اللغة'},poster_url:{en:'Welcome video poster',ar:'ملصق فيديو الترحيب'},about_image_url:{en:'About us image',ar:'صورة عن المركز'},find_us_image_url:{en:'Find us image',ar:'صورة موقعنا'},offers_image_url:{en:'Offers image',ar:'صورة العروض'},telephone:{en:'Telephone',ar:'الهاتف'},telephone2:{en:'Second telephone',ar:'الهاتف الثاني'},mobile:{en:'Mobile',ar:'الجوال'},instagram:{en:'Instagram',ar:'إنستغرام'},facebook:{en:'Facebook',ar:'فيسبوك'},tiktok:{en:'TikTok',ar:'تيك توك'}
+  overview:{en:'Overview',ar:'نبذة عامة'},title:{en:'Title',ar:'العنوان'},subtitle:{en:'Subtitle',ar:'العنوان الفرعي'},video_url:{en:'Welcome video',ar:'فيديو الترحيب'},language_video_url:{en:'Language selection video',ar:'فيديو اختيار اللغة'},poster_url:{en:'Welcome video poster',ar:'ملصق فيديو الترحيب'},about_image_url:{en:'About us image',ar:'صورة عن المركز'},find_us_image_url:{en:'Find us image',ar:'صورة موقعنا'},offers_image_url:{en:'Offers image',ar:'صورة العروض'},telephone:{en:'Telephone',ar:'الهاتف'},telephone2:{en:'Second telephone',ar:'الهاتف الثاني'},mobile:{en:'Mobile',ar:'الجوال'},instagram:{en:'Instagram',ar:'إنستغرام'},facebook:{en:'Facebook',ar:'فيسبوك'},tiktok:{en:'TikTok',ar:'تيك توك'},snapchat:{en:'Snapchat',ar:'سناب شات'}
 
 
 
@@ -2600,7 +2600,7 @@ export default function Portal({admin=false}:{admin?:boolean}){
 
 
 
-         {['instagram','facebook','tiktok'].map(k=>safe(data.contact[k])&&<a className="social" key={k} href={safe(data.contact[k])} target="_blank" rel="noreferrer">{label(k,lang)} ↗</a>)}
+         {['instagram','facebook','tiktok','snapchat'].map(k=>safe(data.contact[k])&&<a className="social" key={k} href={safe(data.contact[k])} target="_blank" rel="noreferrer">{label(k,lang)} ↗</a>)}
             
 
 
