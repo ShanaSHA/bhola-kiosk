@@ -190,8 +190,19 @@ def content(request):
                 status=503
             )
 
+        # Copy content so the original database data is not modified
+        content_data = row.data.copy()
+
+        # Sort treatments by display order
+        content_data['services'] = sorted(
+            content_data.get('services', []),
+            key=lambda service: (
+                float(service.get('order') or 999999)
+            )
+        )
+
         return JsonResponse({
-            'data': row.data,
+            'data': content_data,
             'version': row.version
         })
 

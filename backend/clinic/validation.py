@@ -20,9 +20,14 @@ def validate_content(data):
                 if not isinstance(value,str) or len(value)>20000: raise ValueError('Item fields must contain text.')
             image=row.get('image','')
             if image and not ((image.startswith('/') and not image.startswith('//')) or urlsplit(image).scheme=='https'): raise ValueError('Images must use a relative URL or HTTPS.')
-            if group=='categories':
-                try: float(row.get('order') or 0)
-                except ValueError: raise ValueError('Category order must be a number.')
+            if group in {'categories', 'services'}:
+                try:
+                    float(row.get('order') or 0)
+                except ValueError:
+                    if group == 'categories':
+                        raise ValueError('Category order must be a number.')
+                    else:
+                        raise ValueError('Treatment order must be a number.')
     categories={x['id'] for x in data['categories']}
     if any(s.get('category') not in categories for s in data['services']): raise ValueError('Every service must reference an existing category.')
     return data

@@ -11,14 +11,77 @@ export const initialContent:Content={
   {id:'devices',name:'Advanced Devices',name_ar:'الأجهزة المتقدمة',description:'Innovation in skin care',description_ar:'ابتكار في العناية بالبشرة',image:'/media/image29.webp',order:'4'},
   {id:'hair',name:'Hair Treatments',name_ar:'علاجات الشعر',description:'Regrowth & restoration',description_ar:'استعادة ونمو الشعر',image:'/media/image30.webp',order:'5'}
  ],
- services:[
-  {id:'hydrafacial',name:'Hydrafacial',name_ar:'هيدرافيشل',category:'facial',image:'/media/image42.png',description:'A multi-step treatment that cleanses, exfoliates, extracts and hydrates the skin for a refreshed glow.',description_ar:'علاج متعدد الخطوات ينظف البشرة ويقشرها ويزيل الشوائب ويرطبها لمنحها إشراقة وانتعاشاً.',benefits:'Deep cleansing\nHydration\nSkin brightening\nImproved texture',benefits_ar:'تنظيف عميق\nترطيب\nإشراقة البشرة\nتحسين ملمس البشرة',related:'Chemical Peels, Medical-Grade Facials',related_ar:'التقشير الكيميائي، علاجات الوجه الطبية'},
-  {id:'facial-0',name:'Botox & Dermal Fillers',name_ar:'البوتوكس والفيلر',category:'facial',image:'/media/image34.webp',description:'Refine and restore volume.',description_ar:'تحسين الملامح واستعادة الحجم.',related_ar:''},
-  {id:'facial-1',name:'Chemical Peels',name_ar:'التقشير الكيميائي',category:'facial',image:'/media/image35.webp',description:'Resurface and brighten.',description_ar:'تجديد سطح البشرة وإضفاء الإشراقة.',related_ar:''},
-  {id:'facial-2',name:'Medical-Grade Facials',name_ar:'علاجات الوجه الطبية',category:'facial',image:'/media/image36.webp',description:'Customized skin therapy.',description_ar:'عناية مخصصة للبشرة.',related_ar:''},
-  {id:'facial-3',name:'Facial Mapping',name_ar:'تحليل وتخطيط الوجه',category:'facial',image:'/media/image37.webp',description:'Skin assessment and planning.',description_ar:'تقييم البشرة ووضع خطة مناسبة.',related_ar:''},
-  {id:'facial-4',name:'Non-Surgical Face Lift',name_ar:'شد الوجه غير الجراحي',category:'facial',image:'/media/image38.webp',description:'Explore lift and contour treatments.',description_ar:'اكتشف علاجات الشد وتحسين تحديد الملامح.',related_ar:''}
- ],
+ services: [
+  {
+    id: 'hydrafacial',
+    name: 'Hydrafacial',
+    name_ar: 'هيدرافيشل',
+    category: 'facial',
+    order: '1',
+    image: '/media/image42.png',
+    description: 'A multi-step treatment that cleanses, exfoliates, extracts and hydrates the skin for a refreshed glow.',
+    description_ar: 'علاج متعدد الخطوات ينظف البشرة ويقشرها ويزيل الشوائب ويرطبها لمنحها إشراقة وانتعاشاً.',
+    benefits: 'Deep cleansing\nHydration\nSkin brightening\nImproved texture',
+    benefits_ar: 'تنظيف عميق\nترطيب\nإشراقة البشرة\nتحسين ملمس البشرة',
+    related: 'Chemical Peels, Medical-Grade Facials',
+    related_ar: 'التقشير الكيميائي، علاجات الوجه الطبية'
+  },
+  {
+    id: 'facial-0',
+    name: 'Botox & Dermal Fillers',
+    name_ar: 'البوتوكس والفيلر',
+    category: 'facial',
+    order: '2',
+    image: '/media/image34.webp',
+    description: 'Refine and restore volume.',
+    description_ar: 'تحسين الملامح واستعادة الحجم.',
+    related_ar: ''
+  },
+  {
+    id: 'facial-1',
+    name: 'Chemical Peels',
+    name_ar: 'التقشير الكيميائي',
+    category: 'facial',
+    order: '3',
+    image: '/media/image35.webp',
+    description: 'Resurface and brighten.',
+    description_ar: 'تجديد سطح البشرة وإضفاء الإشراقة.',
+    related_ar: ''
+  },
+  {
+    id: 'facial-2',
+    name: 'Medical-Grade Facials',
+    name_ar: 'علاجات الوجه الطبية',
+    category: 'facial',
+    order: '4',
+    image: '/media/image36.webp',
+    description: 'Customized skin therapy.',
+    description_ar: 'عناية مخصصة للبشرة.',
+    related_ar: ''
+  },
+  {
+    id: 'facial-3',
+    name: 'Facial Mapping',
+    name_ar: 'تحليل وتخطيط الوجه',
+    category: 'facial',
+    order: '5',
+    image: '/media/image37.webp',
+    description: 'Skin assessment and planning.',
+    description_ar: 'تقييم البشرة ووضع خطة مناسبة.',
+    related_ar: ''
+  },
+  {
+    id: 'facial-4',
+    name: 'Non-Surgical Face Lift',
+    name_ar: 'شد الوجه غير الجراحي',
+    category: 'facial',
+    order: '6',
+    image: '/media/image38.webp',
+    description: 'Explore lift and contour treatments.',
+    description_ar: 'اكتشف علاجات الشد وتحسين تحديد الملامح.',
+    related_ar: ''
+  }
+],
  doctors:[{id:'ashish',name:'Dr. Ashish Bhola',name_ar:'د. أشيش بهولا',image:'/media/image44.png',qualification:'Specialist Dermatologist',qualification_ar:'اختصاصي أمراض جلدية',specialization:'Owner & Medical Director',specialization_ar:'المالك والمدير الطبي',experience:'23+',experience_ar:'23+',description:'Dr. Ashish Bhola leads the clinic with a personalized approach to dermatology, facial aesthetics, advanced skin treatments and laser technologies.',description_ar:'يقود د. أشيش بهولا المركز بنهج شخصي في طب الجلدية وتجميل الوجه وعلاجات البشرة المتقدمة وتقنيات الليزر.',expertise:'Dermatology\nFacial Aesthetics\nAdvanced Skin Treatments\nLaser Technologies',expertise_ar:'طب الجلدية\nتجميل الوجه\nعلاجات البشرة المتقدمة\nتقنيات الليزر'}],
  packages:[],
  banners:[{id:'welcome',name:'Personalized skin care',name_ar:'عناية شخصية بالبشرة',image:'/media/image42.png'}]

@@ -1150,10 +1150,17 @@ export default function Visitor(){
           field(cat,'name')
         )}
 
-        {list(
-          data.services.filter(s=>s.category===categoryId),
-          'detail'
-        )}
+       {list(
+  data.services
+    .filter(s => s.category === categoryId)
+    .sort((a, b) => {
+      const orderA = a.order ? Number(a.order) : Number.MAX_SAFE_INTEGER;
+      const orderB = b.order ? Number(b.order) : Number.MAX_SAFE_INTEGER;
+
+      return orderA - orderB;
+    }),
+  'detail'
+)}
 
       </>
     );
