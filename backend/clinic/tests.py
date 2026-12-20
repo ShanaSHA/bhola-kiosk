@@ -26,6 +26,54 @@ class PortalTests(TestCase):
         self.assertEqual(self.client.put('/api/content',payload,content_type='application/json').status_code,200)
         self.assertEqual(ClinicContent.objects.get(pk=1).data['welcome']['title'],'Updated title')
         self.assertEqual(self.client.put('/api/content',payload,content_type='application/json').status_code,409)
+    def test_treatment_order_is_saved_and_returned(self):
+        self.client.force_login(self.staff)
+
+        payload = self.payload()
+
+        # Set treatment display order
+        services = payload['data']['services']
+
+        for service in services:
+            if service.get('category') == 'facial':
+                if service['id'] == 'hydrafacial':
+                    service['order'] = '3'
+                elif service['id'] == 'facial-0':
+                    service['order'] = '1'
+                elif service['id'] == 'facial-1':
+                    service['order'] = '2'
+
+        response = self.client.put(
+            '/api/content',
+            json.dumps(payload),
+            content_type='application/json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        # Confirm database saved the order
+        saved_data = ClinicContent.objects.get(pk=1).data
+        saved_services = {
+            service['id']: service
+            for service in saved_data['services']
+        }
+
+        self.assertEqual(saved_services['hydrafacial']['order'], '3')
+        self.assertEqual(saved_services['facial-0']['order'], '1')
+        self.assertEqual(saved_services['facial-1']['order'], '2')
+
+        # Confirm public API returns the order
+        public_response = self.client.get('/api/content')
+        returned_data = public_response.json()['data']
+
+        returned_services = {
+            service['id']: service
+            for service in returned_data['services']
+        }
+
+        self.assertEqual(returned_services['hydrafacial']['order'], '3')
+        self.assertEqual(returned_services['facial-0']['order'], '1')
+        self.assertEqual(returned_services['facial-1']['order'], '2')
     def test_csrf_and_login_logout(self):
         c=Client(enforce_csrf_checks=True)
         self.assertEqual(c.post('/api/auth/login',{'username':'editor','password':'test-password'},content_type='application/json').status_code,403)
