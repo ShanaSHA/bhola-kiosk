@@ -1069,7 +1069,11 @@ export default function Visitor(){
           {tile(
             t('Medical team','الفريق الطبي'),
             t('MEET YOUR SPECIALIST','تعرّف على طبيبك'),
-            data.doctors[0]?.image||'/media/image44.png',
+            [...data.doctors].sort((a, b) => {
+  const orderA = a.order ? Number(a.order) : Number.MAX_SAFE_INTEGER;
+  const orderB = b.order ? Number(b.order) : Number.MAX_SAFE_INTEGER;
+  return orderA - orderB;
+})[0]?.image || '/media/image44.png',
             ()=>go('doctors'),
             'doctor'
           )}
@@ -1179,10 +1183,16 @@ export default function Visitor(){
             :t('Treatment Offers','عروض العلاج')
         )}
 
-        {list(
-          screen==='doctors'?data.doctors:data.packages,
-          screen==='doctors'?'doctor':'package'
-        )}
+       {list(
+  screen === 'doctors'
+    ? [...data.doctors].sort((a, b) => {
+        const orderA = a.order ? Number(a.order) : Number.MAX_SAFE_INTEGER;
+        const orderB = b.order ? Number(b.order) : Number.MAX_SAFE_INTEGER;
+        return orderA - orderB;
+      })
+    : data.packages,
+  screen === 'doctors' ? 'doctor' : 'package'
+)}
 
       </>
     );

@@ -49,7 +49,7 @@ const nav=[['home','Home',Home],['about','About us',Info],['services','Treatment
 
 
 
-const groupFields:Record<string,string[]>={categories:['name','description','image','order'],services:['name','category','image','order','description','benefits','price','related'],doctors:['name','image','qualification','specialization','experience','description','expertise'],packages:['name','image','description','included','price','highlights'],banners:['name','image']};
+const groupFields:Record<string,string[]>={categories:['name','description','image','order'],services:['name','category','image','order','description','benefits','price','related'],doctors:['name','image','qualification','specialization','experience','description','expertise','order'],packages:['name','image','description','included','price','highlights'],banners:['name','image']};
 
 
 
@@ -1135,27 +1135,31 @@ export default function Portal({admin=false}:{admin?:boolean}){
       <button
   className="gold-button"
   onClick={() => {
-    const defaultCategory = cats[0]?.id || '';
+  const defaultCategory = cats[0]?.id || '';
 
-    const nextOrder =
-      Math.max(
-        0,
-        ...data.services
-          .filter(s => s.category === defaultCategory)
-          .map(s => Number(s.order) || 0)
-      ) + 1;
+  const itemsToOrder =
+    section === 'services'
+      ? data.services.filter(s => s.category === defaultCategory)
+      : section === 'doctors'
+        ? data.doctors
+        : [];
 
-    setEdit({
-      id: crypto.randomUUID(),
-      name: '',
-      ...(section === 'services'
-        ? {
-            category: defaultCategory,
-            order: String(nextOrder)
-          }
+  const nextOrder =
+    Math.max(0, ...itemsToOrder.map(item => Number(item.order) || 0)) + 1;
+
+  setEdit({
+    id: crypto.randomUUID(),
+    name: '',
+    ...(section === 'services'
+      ? {
+          category: defaultCategory,
+          order: String(nextOrder)
+        }
+      : section === 'doctors'
+        ? { order: String(nextOrder) }
         : {})
-    });
-  }}
+  });
+}}
 >
 
 
@@ -2407,7 +2411,12 @@ export default function Portal({admin=false}:{admin?:boolean}){
 
 
 
-       {cards(data.doctors,'doctors')}
+      {cards(
+  [...data.doctors].sort(
+    (a, b) => Number(a.order || 0) - Number(b.order || 0)
+  ),
+  'doctors'
+)}
 
 
 
